@@ -1,0 +1,29 @@
+<h2>Cart Summary</h2>
+
+<!-- If cart has items -->
+<div *ngIf="cartItems.length > 0; else emptyCart">
+
+  <div *ngFor="let item of cartItems" class="card">
+    <h4>{{ item.place }}, {{ item.country }}</h4>
+
+    <p><b>Food:</b> {{ item.food }}</p>
+    <p><b>Activities:</b> {{ item.activities.join(', ') }}</p>
+    <p><b>Hotel:</b> {{ item.hotel }} ({{ item.nights }} nights)</p>
+    <p><b>Flight Charges:</b> ₹{{ item.flightCharges }}</p>
+    <p><b>Total Cost:</b> ₹{{ item.totalCost }}</p>
+  </div>
+
+  <h3>Total Amount: ₹{{ totalAmount }}</h3>
+
+  <br>
+
+  <button (click)="clearCart()">Clear Cart</button>
+  <button routerLink="/home">Back to Home</button>
+
+</div>
+
+<!-- Empty cart message -->
+<ng-template #emptyCart>
+  <p>Your cart is empty.</p>
+  <button routerLink="/home">Back to Home</button>
+</ng-template>

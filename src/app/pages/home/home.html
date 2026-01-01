@@ -1,0 +1,23 @@
+<h2>Travel Itineraries</h2>
+
+<label><b>Select Destination:</b></label>
+<select [(ngModel)]="selectedDestination">
+  <option *ngFor="let d of destinations">{{ d }}</option>
+</select>
+
+<hr>
+
+<div *ngFor="let item of filteredItineraries" class="card">
+  <h3>{{ item.place }}, {{ item.country }}</h3>
+  <p><b>Food:</b> {{ item.food }}</p>
+  <p><b>Activities:</b> {{ item.activities.join(', ') }}</p>
+  <p><b>Hotel:</b> {{ item.hotel }} ({{ item.nights }} nights)</p>
+  <p><b>Flight Charges:</b> ₹{{ item.flightCharges }}</p>
+  <p><b>Total Cost:</b> ₹{{ item.totalCost }}</p>
+
+  <button (click)="addToCart(item)">Add to Cart</button>
+</div>
+
+<br>
+
+<button routerLink="/cart">Go to Cart</button>
